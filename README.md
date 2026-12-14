@@ -1,5 +1,7 @@
 # Cove · 栖港
 
+> **Stack note:** Lightweight Go personal gateway preview in maintenance mode. For the primary actively maintained Rust LLM gateway with 60+ providers, start with [litellm-rs](https://github.com/majiayu000/litellm-rs).
+
 你的模型，泊在一处。
 
 Cove 是本机 AI 网关：一个 Go 进程、嵌入 React 控制台、SQLite 元数据和私有凭据文件。可管理账号、来源、模型、客户端 API Key、路由、预算、调用记录、客户端配置及备份恢复。
