@@ -59,11 +59,22 @@ func (s *sseObserver) End() error {
 	return nil
 }
 func sseData(b []byte) ([]byte, string) {
-	b = bytes.ReplaceAll(b, []byte("\r\n"), []byte("\n"))
-	b = bytes.ReplaceAll(b, []byte("\r"), []byte("\n"))
 	var data []byte
 	event := ""
-	for _, line := range bytes.Split(b, []byte("\n")) {
+	// Walk the original frame without copying it for newline normalization
+	// or allocating a slice of all lines. CRLF is one line ending.
+	for len(b) > 0 {
+		line := b
+		if i := bytes.IndexAny(b, "\r\n"); i >= 0 {
+			line = b[:i]
+			next := i + 1
+			if b[i] == '\r' && next < len(b) && b[next] == '\n' {
+				next++
+			}
+			b = b[next:]
+		} else {
+			b = nil
+		}
 		key, value, ok := bytes.Cut(line, []byte(":"))
 		if !ok {
 			continue
